@@ -1,14 +1,11 @@
 services:
   - type: web
-    name: careerprep-ai
-    runtime: node
+    name: careerprep-ai-python
+    runtime: docker
     plan: free
-    buildCommand: npm install --prefix backend && npm install --include=dev --prefix frontend && npm run build --prefix frontend
-    startCommand: npm start --prefix backend
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_VERSION
-        value: 22.14.0
       - key: GROQ_API_KEY
         sync: false
       - key: AUTH_SECRET

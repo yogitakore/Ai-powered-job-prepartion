@@ -5,5 +5,9 @@ frontend/.env
 .env
 backend/data/store.json
 backend/data/*.tmp
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 *.log
 .DS_Store
